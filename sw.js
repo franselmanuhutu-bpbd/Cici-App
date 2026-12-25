@@ -1,0 +1,12 @@
+const C='cicis-v7-1';
+const A=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('cicis-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
+ if(r.method!=='GET')return;
+ const font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
+ if(u.origin!==location.origin&&!font)return;
+ const net=()=>fetch(r).then(s=>{if(s.ok||s.type==='opaque'){const x=s.clone();caches.open(C).then(c=>c.put(r,x))}return s});
+ if(r.mode==='navigate')e.respondWith(net().catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))));
+ else e.respondWith(caches.match(r).then(m=>m||net()));
+});
