@@ -309,7 +309,7 @@ button:focus-visible{outline:2px solid var(--pd);outline-offset:2px}
 .v7row{display:flex;justify-content:space-between;align-items:center}.v7cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px;text-align:center}.v7cal span,.v7cal button{aspect-ratio:1;display:grid;place-items:center;border:0;border-radius:10px;font:inherit;font-size:12px;padding:0;background:transparent;color:var(--ink)}
 .v7mem{display:flex;gap:12px;align-items:center}.v7mem img{width:68px;height:68px;object-fit:cover;border-radius:14px}
 </style><link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 </head>
 <body>
@@ -547,7 +547,7 @@ function onPop(){if(BUSY){BUSY=false;sync();return}
  else if(!depth()){toast('Tekan sekali lagi untuk keluar');stay();LEAVE=setTimeout(function(){LEAVE=0;sync()},2000);return}
  sync()}
 function startGame(k){if(G.on||CD)return;var n=3,box=$('#gbox');function show(){box.innerHTML='<div class="count">'+n+'</div>'}show();CD=setInterval(function(){if(--n){show();return}clearInterval(CD);CD=0;if(k==='memory')mStart();else if(k==='bubble')bStart();else gStart();sync()},600);mode();window.scrollTo(0,0)}
-function backup(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'cicis-little-world',v:1,time:new Date().toISOString(),data:S})],{type:'application/json'}));a.download='cicis-little-world-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);toast('File cadangan dibuat. Cek folder unduhan ya')}
+function backup(){var bl=new Blob([JSON.stringify({app:'cicis-little-world',v:1,time:new Date().toISOString(),data:S})],{type:'application/json'}),nm='cicis-little-world-backup-'+today()+'.json';var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(ios&&window.File&&navigator.canShare){var f=new File([bl],nm,{type:'application/json'});if(navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(function(){toast('File cadangan dibagikan')}).catch(function(e){if(e.name!=='AbortError')save_()});return}}save_();function save_(){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);toast('File cadangan dibuat. Cek folder unduhan ya')}}
 function valid(d){var L=['todos','entries','photos','periods','syms','alerts'];
  function o(x){return x&&typeof x==='object'&&!Array.isArray(x)}
  function dt(x){return !x||/^\d{4}-\d\d-\d\d$/.test(x)}
@@ -747,7 +747,18 @@ document.addEventListener('keydown',function(e){var t=e.target;if((e.key==='Ente
 (function(){var box=document.getElementById('inst'),ev=null;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;var no;try{no=sessionStorage.getItem('cicis-inst-x')}catch(x){}if(!no)box.hidden=false});
-document.getElementById('inst-ok').onclick=function(){if(!ev)return;ev.prompt();ev=null;box.hidden=true};
+var ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+inApp=/FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|; wv\)/.test(ua),
+standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,closed;
+try{closed=sessionStorage.getItem('cicis-inst-x')}catch(x){}
+if(!standalone&&!closed)box.hidden=false;
+function help(){
+ if(!/^https?:$/.test(location.protocol))return 'Aplikasi belum bisa dipasang karena dibuka langsung dari file. Unggah semua isi folder ke hosting HTTPS (misalnya Netlify Drop atau GitHub Pages), lalu buka link-nya.';
+ if(!isSecureContext)return 'Aplikasi hanya bisa dipasang dari alamat yang diawali https://';
+ if(inApp)return 'Buka link ini di Chrome atau Safari dulu (menu ⋯ lalu "Buka di browser"), baru pasang.';
+ if(ios)return 'Di iPhone/iPad: ketuk tombol Bagikan (kotak dengan panah ke atas), lalu pilih "Tambah ke Layar Utama".';
+ return 'Ketuk menu ⋮ di browser, lalu pilih "Instal aplikasi" atau "Tambahkan ke layar utama".'}
+document.getElementById('inst-ok').onclick=function(){if(ev){ev.prompt();ev=null;box.hidden=true}else alert(help())};
 document.getElementById('inst-x').onclick=function(){box.hidden=true;try{sessionStorage.setItem('cicis-inst-x','1')}catch(x){}};
 addEventListener('appinstalled',function(){box.hidden=true});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();})();
