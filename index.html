@@ -340,6 +340,26 @@ button:focus-visible{outline:2px solid var(--pd);outline-offset:2px}
 .cover.story>div{max-width:none;width:auto}.cover.story>.cap{width:100%}.seg button{display:flex;align-items:center;justify-content:center;text-align:center;margin:0}.ring .v[stroke-dasharray^='0 ']{opacity:0}
 .fly{position:fixed;z-index:9999;object-fit:cover;border-radius:18px;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.pw .eyes,.story img,.flipN,.flipP,.top::before{animation:none!important}}</style>
+<style>
+/* ikon selalu di tengah */
+.moodrow button,.v7row>button,.pager button,.v7cal button,.pix button,.bell,.chk,button.x,.story .close,.story .pause{display:grid!important;place-items:center;padding:0!important;text-align:center;line-height:1}
+.gt,.v7q button,.shop button,.acts button,.mb{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ic,.gt>span,.shop button>span,.acts button>span{margin-left:auto;margin-right:auto;line-height:1}
+.item .ico{display:grid;place-items:center;line-height:1;text-align:center}
+.moodrow{gap:4px}.moodrow button{flex:1;min-width:0;max-width:44px;height:40px;font-size:20px}
+.gt{min-height:80px}.gt small,.v7q small{display:block;width:100%;font-size:10.5px;line-height:1.25;font-weight:700}
+.gt .ic,.v7q .ic{display:flex!important;align-items:center;justify-content:center;flex:none;padding:0}.ic svg{display:block;flex:none}
+#nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}#nav button span{display:flex;align-items:center;justify-content:center;transform:none!important;margin:0}.b.tall .decor{display:none}
+/* log harian */
+.log{margin:10px 0 0;padding:8px 12px 4px;border-radius:18px;background:var(--card);border:1px solid var(--ln,rgba(255,255,255,.8));box-shadow:var(--sh)}.loghead{display:flex;justify-content:space-between;align-items:center}.loghead b{font-size:12px}.loghead button{border:0;background:none;color:var(--pd);font:inherit;font-size:11px;font-weight:800;padding:4px 0 4px 12px}.log p{font-size:11.5px;color:var(--mut);padding:2px 0 8px}
+.lg{display:flex;align-items:center;gap:8px;width:100%;min-height:30px;padding:4px 0;border:0;border-top:1px solid var(--pl);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.lg span{width:18px;text-align:center;font-size:13px}.lg b{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;font-weight:700}.lg small{font-size:10.5px;color:var(--mut)}
+/* ukuran huruf mengikuti wadahnya */
+.top h1{font-size:clamp(19px,6vw,24px)!important;line-height:1.25}.top .desc{font-size:12.5px;line-height:1.45}.top small{font-size:11px}
+.b,.bento .v7box{container-type:inline-size}.bento b,.v7box>b{font-size:13.5px;line-height:1.35}.b small{font-size:11px}
+.b strong{font-size:clamp(17px,14cqi,22px)}.b.tall small{font-size:10.5px}
+.nudge{font-size:11px}.nudge button{font-size:11px;padding:6px 10px}.seg button{font-size:11.5px}.sh{font-size:14px}.item b{font-size:13.5px}.item p{font-size:11.5px}.v7c button{font-size:12px}
+.ring{width:clamp(56px,48cqi,72px);height:auto;aspect-ratio:1}
+</style>
 </head>
 <body>
 <div class="au" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -1166,10 +1186,11 @@ V.home=function(){var t=today(),h=new Date().getHours(),p=S.pet,m=moodOn(t),
  steps=[!!m,S.entries.some(function(e){return e.date===t})].concat(S.todos.filter(function(x){return x.date===t||x.doneAt===t}).map(function(x){return !!x.done})),n=steps.filter(Boolean).length,pc=Math.round(n/steps.length*100),
  nx=S.todos.filter(function(x){return!x.done}).sort(function(a,b){return(a.date||'9')<(b.date||'9')?-1:1})[0],up=upcoming()[0],
  gift=S.gifts.find(function(x){return!lockG(x)&&!x.read}),hb=S.habits,has=S.entries.length+S.photos.length+S.moods.length>=3,last=S.settings.lastBackup,
- rec=events().filter(function(e){return e.date<=t}).slice(0,3),d=day(),claim=missions().filter(function(x){return x.ok&&!x.got}).length;
- var o='<header class="top">'+bellHTML()+'<button class="bell gear" data-act="settings" aria-label="Pengaturan">⚙️</button><small>'+fmt(t)+'</small><h1>Selamat '+(h<11?'pagi':h<15?'siang':h<18?'sore':'malam')+', '+esc(S.name)+' 💜</h1><p class="desc">'+esc(MSGI())+'</p></header><section>';
+ d=day(),claim=missions().filter(function(x){return x.ok&&!x.got}).length;
+ var o='<header class="top">'+bellHTML()+'<button class="bell gear" data-act="settings" aria-label="Pengaturan">⚙️</button><small>'+fmt(t)+'</small><h1>Selamat '+(h<11?'pagi':h<15?'siang':h<18?'sore':'malam')+', <span style="white-space:nowrap">'+esc(S.name)+' 💜</span></h1><p class="desc">'+esc(MSGI())+'</p></header><section>';
  if(gift)o+='<div class="v7box quote" data-act="gOpen" data-id="'+gift.id+'"><small>Ada kiriman</small><p>Satu surat menunggu dibuka 🎁</p></div>';
  if(has&&(!last||dayDiff(last,t)>=14))o+='<div class="nudge"><span>💾 '+(last?'Cadangan terakhir '+fmt(last):'Belum pernah dicadangkan')+'</span><button data-act="bkNow">Cadangkan</button></div>';
+ o+=logHTML();
  o+='<div class="bento">';
  o+='<div class="b w2"><b>'+(m?'Hari ini '+esc(m.mood+' '+mName(m.mood)):'Gimana perasaanmu?')+'</b><div class="moodrow">'+['😊','🥰','😌','🥱','😢','😰'].map(function(e){return '<button data-act="mOpen" data-v="'+e+'" aria-label="'+mName(e)+'">'+e+'</button>'}).join('')+'</div></div>';
  o+='<div class="v7q w2"><button data-tab="moods">Mood<small>Mood</small></button><button data-act="newEntry"><small>Cerita</small></button><button data-act="photo"><small>Foto</small></button><button data-act="newTodo"><small>Rencana</small></button><button data-tab="timeline"><small>Timeline</small></button></div>';
@@ -1185,9 +1206,14 @@ V.home=function(){var t=today(),h=new Date().getHours(),p=S.pet,m=moodOn(t),
  /* menu: satu kelompok per tab supaya tidak panjang */
  var tmp=document.createElement('div');tmp.innerHTML=allFeatures();var names=[].map.call(tmp.querySelectorAll('h3'),function(x){return x.textContent}),grids=tmp.querySelectorAll('.allf');if(MT>=grids.length)MT=0;
  o+='<div class="seg">'+names.map(function(a,i){return '<button class="'+(i===MT?'on':'')+'" data-act="mt" data-v="'+i+'">'+a.replace(' & personal','')+'</button>'}).join('')+'</div>'+grids[MT].outerHTML;
- o+='<h3 class="sh">Aktivitas terbaru</h3>'+(rec.length?rec.map(function(e){return e.html}).join(''):empty('✨','Belum ada aktivitas. Mulai dari mood hari ini.','mOpen','Catat mood'));
  return o+'</section>'};
 ACT.mt=function(d){MT=+d.v;var y=window.scrollY;render();window.scrollTo(0,y)};
+
+/* log harian: satu baris per aktivitas */
+function logHTML(){var t=today(),y=addD(t,-1),L=events().filter(function(e){return e.date<=t}).slice(0,4);
+ var rows=L.map(function(e){var x=document.createElement('div');x.innerHTML=e.html;var b=x.firstChild,a=[].map.call(b.attributes,function(n){return n.name.indexOf('data-')===0?n.name+'="'+esc(n.value)+'"':''}).join(' ');
+  return '<button class="lg" '+a+'><span>'+esc(b.querySelector('.ico').textContent)+'</span><b>'+esc(b.querySelector('b').textContent)+'</b><small>'+(e.date===t?'Hari ini':e.date===y?'Kemarin':+e.date.slice(8)+'/'+ +e.date.slice(5,7))+'</small></button>'});
+ return '<div class="log"><div class="loghead"><b>Aktivitas terbaru</b><button data-tab="timeline">Semua ›</button></div>'+(rows.join('')||'<p>Belum ada catatan. Mulai dari mood hari ini.</p>')+'</div>'}
 
 /* stories kenangan */
 var ST_=null;
