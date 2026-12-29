@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#F5F3FC">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -418,6 +418,81 @@ button[disabled]{opacity:.55}
 :root[data-theme=dark][data-pal=cici]{--bg:#171126;--ink:#f1eaff;--mut:#bcadd6;--c2:#cdb9ff;--card:rgba(52,39,82,.58);--sheet:rgba(35,26,58,.96);--soft:rgba(190,160,255,.18);--a1:#5b3fa8;--a2:#8c3f6c;--a3:#453a8c}
 body,button,input,select,textarea{font-family:'Plus Jakarta Sans',Nunito,system-ui,Roboto,sans-serif}
 #spl,#ins{display:none!important}
+
+/* .sulo-inspired soft pastel theme — visual layer only */
+:root,
+:root[data-theme="dark"],
+:root[data-pal] {
+ color-scheme:light !important;
+ --c:#CBB8F5 !important;
+ --c2:#7865A8 !important;
+ --bg:#F5F3FC !important;
+ --ink:#292638 !important;
+ --mut:#858294 !important;
+ --card:#FFFFFF !important;
+ --ln:#EAE7F2 !important;
+ --in:#579B7C !important;
+ --out:#C96B8D !important;
+ --soft:#EEE9FA !important;
+ --sheet:#FFFFFF !important;
+ --wbg:#FFF3DF !important;
+ --wfg:#9A7137 !important;
+ --a1:#CBB8F5 !important;
+ --a2:#AEE5D2 !important;
+ --a3:#FFD58A !important;
+ --g1:#CBB8F5 !important;
+ --g2:#AEE5D2 !important;
+ --g3:#F3B6D8 !important;
+}
+html,body { background:#F5F3FC !important; color:#292638 !important; }
+.au { display:none !important; }
+.g,.r,.mc,.ov .sh,.chips button {
+ -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+ border:1px solid #EAE7F2 !important;
+ box-shadow:0 4px 14px rgba(75,62,112,.055) !important;
+}
+.g,.r { background:#FFFFFF !important; color:#292638 !important; }
+.hd { background:#F5F3FC !important; color:#292638 !important; box-shadow:none !important; }
+.hd button { color:#292638 !important; }
+.cfg { background:#EEE9FA !important; color:#7865A8 !important; }
+.sal { background:#FFFFFF !important; border:1px solid #EAE7F2 !important; border-radius:22px !important; box-shadow:0 4px 14px rgba(75,62,112,.055) !important; }
+.sal>b { color:#7865A8 !important; }
+.st>div { background:#F0EAFB !important; }
+.qa i { background:#EEE9FA !important; color:#7865A8 !important; }
+.r { border-radius:16px !important; }
+.ib.i { background:#E8F7F1 !important; color:#579B7C !important; }
+.ib.o { background:#FCEAF1 !important; color:#C96B8D !important; }
+.ib.w { background:#FFF3DF !important; color:#9A7137 !important; }
+.pg button,.mc button,.seg button,.ch button { background:#EEE9FA !important; color:#7865A8 !important; }
+.seg button.on,.ch button.on { background:#CBB8F5 !important; color:#342B4A !important; }
+.bd { background:#EEE9FA !important; color:#7865A8 !important; }
+.bd.w { background:#FFF3DF !important; color:#9A7137 !important; }
+.bd.l { background:#FCEAF1 !important; color:#C96B8D !important; }
+.bt { background:#CBB8F5 !important; color:#342B4A !important; box-shadow:none !important; border-radius:13px !important; }
+.bt.gh { background:#EEE9FA !important; color:#7865A8 !important; }
+.bt.dn { background:#FCEAF1 !important; color:#C96B8D !important; }
+input,select,textarea { background:#FFFFFF !important; border:1px solid #E5E0EF !important; color:#292638 !important; box-shadow:none !important; border-radius:12px !important; }
+input:focus,select:focus,textarea:focus { border-color:#B9A5E8 !important; outline:2px solid rgba(203,184,245,.2) !important; }
+.vc {
+ color:#292638 !important;
+ background:#EEE9FA !important;
+ box-shadow:0 5px 18px rgba(75,62,112,.08) !important;
+ border:1px solid #EAE7F2 !important;
+}
+.vc::before,.vc::after { display:none !important; }
+.vc small { color:#7865A8 !important; }
+.vc .st>div { background:rgba(255,255,255,.72) !important; border:1px solid #EAE7F2 !important; }
+.vc .st b { color:#292638 !important; }
+nav { background:rgba(255,255,255,.97) !important; border:1px solid #EAE7F2 !important; box-shadow:0 4px 16px rgba(75,62,112,.08) !important; }
+nav button { color:#858294 !important; }
+nav button.on { color:#7865A8 !important; }
+nav .fab { background:#CBB8F5 !important; color:#342B4A !important; box-shadow:0 5px 16px rgba(120,101,168,.2),0 0 0 5px #F5F3FC !important; }
+.ov { background:rgba(41,38,56,.28) !important; }
+.sh { background:#FFFFFF !important; color:#292638 !important; border:1px solid #EAE7F2 !important; }
+.lis,.tst { background:#FFFFFF !important; color:#292638 !important; border:1px solid #EAE7F2 !important; box-shadow:0 8px 24px rgba(41,38,56,.12) !important; }
+.tst { background:#292638 !important; color:#FFFFFF !important; }
+.jt { background:#E8F7F1 !important; border-color:#D6EEE3 !important; }
+
 </style></head>
 <body>
 <script>try{var u=JSON.parse(localStorage.getItem('ck.ui'))||{};var t;try{t=localStorage.getItem('cicis-theme')}catch(x){}document.documentElement.dataset.pal=u.pal||'cici';document.documentElement.dataset.theme=t==='dark'?'dark':'light'}catch(e){}</script>

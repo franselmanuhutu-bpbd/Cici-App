@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#9b7ae8">
+<meta name="theme-color" content="#F5F3FC">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="claude:search" content="Cici's Little World, aplikasi pendamping pribadi bertema lilac dan panda: rawat Pandi yang bisa tumbuh, tulis cerita harian, catat rencana, dan simpan foto kenangan. Data tersimpan di perangkat.">
 <title>Cici's Little World</title>
@@ -389,7 +389,7 @@ button:focus-visible{outline:2px solid var(--pd);outline-offset:2px}
 <script>
 (function(){
 var OKMSG=null,LASTEL=null;
-function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('cicis-theme',t)}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#171126':'#9b7ae8'}
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('cicis-theme',t)}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#F5F3FC'}
 try{if(localStorage.getItem('cicis-theme')==='dark')setTheme('dark')}catch(e){}
 document.addEventListener('click',function(e){if(!e.target.closest('#ask'))LASTEL=e.target},true);
 /* konfirmasi custom: setelah "Ya", klik asal diulang. Di luar klik (tombol kembali HP, pulihkan data) tetap dialog bawaan */
@@ -1312,4 +1312,117 @@ addEventListener('appinstalled',function(){box.hidden=true});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();})();
 </script>
 <style>#asst{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:var(--bg)}#asst header{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px}#asst header button{border:0;border-radius:99px;padding:9px 16px;font:inherit;font-weight:800;color:var(--ink);background:var(--pl)}#asst header b{color:var(--ink)}#asst iframe{flex:1;width:100%;border:0;min-height:0}#toast{z-index:80}</style>
+<style>
+
+/* =========================================================
+   CICI'S LITTLE WORLD — SOFT PASTEL / SULO INSPIRED THEME
+   Visual-only override. Existing markup and application logic stay intact.
+   ========================================================= */
+:root,
+:root[data-theme="dark"],
+:root[data-skin],
+:root[data-skin][data-theme="dark"],
+:root[data-tod] {
+  color-scheme: light !important;
+  --p:#CBB8F5 !important;
+  --pd:#7865A8 !important;
+  --pl:#EEE9FA !important;
+  --pk:#F3B6D8 !important;
+  --ink:#292638 !important;
+  --mut:#858294 !important;
+  --bg:#F5F3FC !important;
+  --card:#FFFFFF !important;
+  --sh:0 5px 18px rgba(75,62,112,.07) !important;
+  --a1:#CBB8F5 !important;
+  --a2:#AEE5D2 !important;
+  --a3:#FFD58A !important;
+}
+html,body { background:#F5F3FC !important; color:#292638 !important; }
+body { background:#F5F3FC !important; }
+.au,.sp-bg,.sp-dust { display:none !important; }
+.top {
+  background:#F5F3FC !important;
+  color:#292638 !important;
+  box-shadow:none !important;
+  border-radius:0 !important;
+}
+.top::after { display:none !important; }
+.top small,.top .desc { color:#858294 !important; opacity:1 !important; }
+.top h1 { color:#292638 !important; }
+section { padding:16px !important; }
+.card,.tile,.item,.empty,.tiles>div,.acts button,.grid button {
+  background:#FFFFFF !important;
+  border:1px solid #EAE7F2 !important;
+  box-shadow:0 4px 14px rgba(75,62,112,.055) !important;
+  color:#292638 !important;
+}
+.card,.tile,.item,.empty { border-radius:20px !important; }
+.card h3,.tile b,.item b { color:#292638 !important; }
+.muted,.item p,.tile small,.acts small,.m em { color:#858294 !important; }
+.btn,.fab {
+  background:#CBB8F5 !important;
+  color:#342B4A !important;
+  border:0 !important;
+  border-radius:14px !important;
+  box-shadow:none !important;
+}
+.btn.ghost,.chip,.chips .chip {
+  background:#EEE9FA !important;
+  color:#7865A8 !important;
+  box-shadow:none !important;
+}
+.btn.danger { background:#FCE5EF !important; color:#A94C76 !important; }
+input,textarea,select {
+  background:#FFFFFF !important;
+  color:#292638 !important;
+  border:1px solid #E5E0EF !important;
+  border-radius:12px !important;
+  box-shadow:none !important;
+}
+input:focus,textarea:focus,select:focus { border-color:#B9A5E8 !important; outline:2px solid rgba(203,184,245,.2) !important; }
+.bar { background:#EEE9FA !important; }
+.bar i { background:#AEE5D2 !important; }
+.bar i.low { background:#F3B6D8 !important; }
+.dy.act,.chip.on { background:#CBB8F5 !important; color:#342B4A !important; }
+.dy.pred { border-color:#9C88C9 !important; }
+.dy.today { box-shadow:inset 0 0 0 2px #FFD58A !important; }
+.game { background:#F8F4FE !important; }
+#nav {
+  background:rgba(255,255,255,.96) !important;
+  border-top:1px solid #EAE7F2 !important;
+  box-shadow:0 -4px 18px rgba(75,62,112,.05) !important;
+  -webkit-backdrop-filter:blur(14px) !important;
+  backdrop-filter:blur(14px) !important;
+}
+#nav button { color:#858294 !important; }
+#nav button.on { background:#EEE9FA !important; color:#7865A8 !important; }
+#nav .on span,#nav::before { background:#CBB8F5 !important; color:#342B4A !important; }
+#ov .sheet,#ask .sheet { background:#FFFFFF !important; color:#292638 !important; border:1px solid #EAE7F2 !important; box-shadow:0 12px 36px rgba(55,45,80,.12) !important; }
+#toast,#banner { background:#292638 !important; color:#FFFFFF !important; }
+.petsticky { background:#F5F3FC !important; box-shadow:0 5px 14px rgba(75,62,112,.05) !important; }
+.quote { background:#EEE9FA !important; color:#292638 !important; }
+.quote p,.quote small { color:#51456B !important; }
+.late { border-left-color:#F3B6D8 !important; }
+.ic { background:#EEE9FA !important; color:#7865A8 !important; box-shadow:none !important; }
+.ic svg { stroke:#7865A8 !important; }
+.stage { background:#F8F6FD !important; border-radius:22px !important; }
+.tiles .tile:nth-child(4n+1),.acts button:nth-child(4n+1) { background:#F0EAFB !important; }
+.tiles .tile:nth-child(4n+2),.acts button:nth-child(4n+2) { background:#E8F7F1 !important; }
+.tiles .tile:nth-child(4n+3),.acts button:nth-child(4n+3) { background:#FFF3DF !important; }
+.tiles .tile:nth-child(4n+4),.acts button:nth-child(4n+4) { background:#EAF2FD !important; }
+@media (min-width:760px) {
+  body { padding-bottom:90px !important; }
+  .app { max-width:1120px !important; }
+  #nav { max-width:1120px !important; border-radius:18px 18px 0 0 !important; }
+  section { padding:22px 26px !important; }
+  .top { padding-left:max(26px,calc((100vw - 1120px)/2 + 26px)) !important; padding-right:26px !important; }
+  .tiles { grid-template-columns:repeat(4,minmax(0,1fr)) !important; }
+  .card { padding:22px !important; }
+}
+@media (max-width:420px) {
+  .card,.tile { border-radius:18px !important; }
+  section { padding:13px !important; }
+}
+
+</style>
 </body></html>
