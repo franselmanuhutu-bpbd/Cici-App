@@ -1266,6 +1266,21 @@ if(BAD)setTimeout(function(){alert(BAD===1?'Data lama tidak terbaca. Salinan men
 decay();
 setInterval(function(){decay();checkPet();if(Math.random()<.25)say(SAYS[Math.floor(Math.random()*SAYS.length)])},60000);
 setTimeout(checkPet,4000);
+/* === Asisten (keuangan, agenda, teka-teki): blok tambahan === */
+(function(){
+ var MENU=[['home','🤖','Asisten AI'],['tx','💰','Keuangan'],['pl','🧾','Tagihan'],['td','✅','Tugas'],['cal','📅','Agenda'],['nt','📝','Catatan'],['hb','🔁','Rutinitas'],['fc','⏳','Fokus'],['tk','🧩','Teka-teki']],box=null;
+ var oldAll=allFeatures;allFeatures=function(){return oldAll()+'<h3 class="sh">Asisten</h3><div class="allf">'+MENU.map(function(m){return '<button class="gt" data-act="asisten" data-v="'+m[0]+'"><span>'+m[1]+'</span>'+m[2]+'</button>'}).join('')+'</div>'};
+ function shut(){if(!box)return;box.remove();box=null;inert(false);render()}
+ ACT.asisten=function(d){if(box)return;var m=MENU.filter(function(x){return x[0]===d.v})[0]||MENU[0];
+  box=document.createElement('div');box.id='asst';box.setAttribute('role','dialog');box.setAttribute('aria-label',m[2]);
+  box.innerHTML='<header><button type="button">‹ Kembali</button><b></b></header><iframe title="Asisten" allow="microphone; camera; autoplay"></iframe>';
+  box.querySelector('b').textContent=m[1]+' '+m[2];box.querySelector('iframe').src='asisten.html#'+m[0];
+  box.querySelector('button').onclick=function(e){e.stopPropagation();shut();sync()};
+  document.body.appendChild(box);inert(true)};
+ var oldWant=want;want=function(){return oldWant()+(box?1:0)};
+ var oldPop=onPop;onPop=function(){if(!BUSY&&box){var w=box.querySelector('iframe').contentWindow;if(!(w.asstBack&&w.asstBack()))shut();sync();return}oldPop()};
+ var oldInert=inert;inert=function(on){oldInert(on);if(box)box.inert=on&&LOCKED};
+})();
 history.replaceState({d:0},'');sync();window.addEventListener('popstate',onPop);
 (function(){var sp=$('#splash');if(!sp)return;var hide=function(){if(sp.classList.contains('out'))return;sp.classList.add('out');setTimeout(function(){sp.remove()},700)};
  $('#sp-panda').innerHTML=SVG;
@@ -1296,4 +1311,5 @@ document.getElementById('inst-x').onclick=function(){box.hidden=true;try{session
 addEventListener('appinstalled',function(){box.hidden=true});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();})();
 </script>
+<style>#asst{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:var(--bg)}#asst header{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px}#asst header button{border:0;border-radius:99px;padding:9px 16px;font:inherit;font-weight:800;color:var(--ink);background:var(--pl)}#asst header b{color:var(--ink)}#asst iframe{flex:1;width:100%;border:0;min-height:0}#toast{z-index:80}</style>
 </body></html>
