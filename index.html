@@ -273,7 +273,10 @@ nav::before{left:6px;top:6px;bottom:6px;width:calc((100% - 20px)/5);border-radiu
 .mb.on{background:var(--card)}
 .fab{bottom:calc(94px + env(safe-area-inset-bottom))}
 #toast{bottom:calc(92px + env(safe-area-inset-bottom));z-index:80;border-radius:999px}
-:root[data-theme=dark] :is(.say,#banner){background:var(--sheet)}
+:root[data-theme=dark] :is(.say,#banner{background:var(--sheet)}
+.say{background:#FFFFFF !important;color:#3D2F5C !important;z-index:30 !important;max-width:86%;white-space:normal;text-align:center;overflow:visible !important}
+.stage{overflow:visible !important}
+:root[data-theme="dark"] .say{background:#2B2540 !important;color:#ECE8F7 !important;border:1px solid #3B3456 !important}
 #ask{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(32,20,56,.46);animation:fade .2s}
 #ask .sheet h3{font-size:17px;margin-bottom:16px;line-height:1.4}
 .top+section>.muted:first-child{position:relative;z-index:2;margin:-44px 0 14px!important;padding:16px;border-radius:20px;background:var(--sheet);border:1px solid var(--ln);box-shadow:var(--sh);font-size:14px}
@@ -412,7 +415,7 @@ var SVG='<svg viewBox="0 0 200 220"><g class="body"><ellipse class="ear" cx="48"
 var BAD,SNAP=JSON.stringify(S);
 function merge(j){return Object.assign(JSON.parse(JSON.stringify(DEF)),j,{pet:Object.assign({},DEF.pet,j.pet)})}
 function load(){var raw=null;try{raw=localStorage.getItem(KEY);var j=JSON.parse(raw);if(j)return merge(j)}catch(e){if(raw){try{localStorage.setItem(KEY+'-rusak',raw);BAD=1}catch(x){BAD=2}}}return JSON.parse(JSON.stringify(DEF))}
-function save(){try{if(BAD===2)throw 0;stash(S);var j=pack(S);localStorage.setItem(KEY,j);SNAP=j;flush();return true}catch(e){S=unpack(JSON.parse(SNAP));toast('Gagal menyimpan, perubahan dibatalkan. Cek ruang penyimpanan ya');return false}}
+function save(){try{if(BAD===2)throw 0;try{var CUR=JSON.parse(localStorage.getItem(KEY)||'{}');if(CUR.fin!==undefined)S.fin=CUR.fin}catch(e){}stash(S);var j=pack(S);localStorage.setItem(KEY,j);SNAP=j;flush();return true}catch(e){S=unpack(JSON.parse(SNAP));toast('Gagal menyimpan, perubahan dibatalkan. Cek ruang penyimpanan ya');return false}}
 /* foto & suara disimpan di IndexedDB; localStorage hanya menyimpan rujukan "idb:<id>" */
 var IDB=null,MEDIA={},DONE={},REF={},BUSY=false;
 function each(d,f){(d.photos||[]).forEach(f);(d.voices||[]).forEach(f);(d.gifts||[]).forEach(f)}
@@ -492,10 +495,10 @@ function openPhoto(id){var p=S.photos.find(function(x){return x.id===id});if(!p)
 var MSGI=function(){return MSG[new Date().getDate()%MSG.length]};
 function vHome(){var p=S.pet,open=S.todos.filter(function(t){return!t.done}).sort(function(a,b){return(a.date||'9')<(b.date||'9')?-1:1}),nx=open[0];
  var last=S.entries.slice().sort(function(a,b){return b.t-a.t})[0];
- return '<header class="top">'+bellHTML()+'<button class="bell gear" data-act="settings" aria-label="Pengaturan">⚙️</button><small>'+fmt(today())+'</small><h1>Halo, '+esc(S.name)+' 💜</h1><p class="desc">Selamat datang di dunia kecilmu. Rawat Pandi, tulis cerita, atau simpan kenangan.</p></header>'+
+ return '<header class="top">'+bellHTML()+'<button class="bell gear" data-act="settings" aria-label="Pengaturan">⚙️</button><small>'+fmt(today())+'</small><div><button class="sw-mode" data-act="asisten" data-v="home">⇄ Mode Asisten Keuangan</button></div><h1>Halo, '+esc(S.name)+' 💜</h1><p class="desc">Selamat datang di dunia kecilmu. Rawat Pandi, tulis cerita, atau simpan kenangan.</p></header>'+
  '<section><p class="muted" style="margin:0 4px 0">'+MSGI()+'</p>'+allFeatures()+
  '<div class="card" role="button" tabindex="0" aria-label="Buka halaman Panda" data-tab="panda" style="margin-top:12px;cursor:pointer"><div class="lvl">'+esc(p.name)+' · tekan untuk merawat</div>'+pandaBlock(true)+'<p class="hint" id="hint"></p><p class="lvl" id="lv"></p></div>'+
- '<h3 class="sh">Rencana berikutnya</h3>'+(nx?'<div class="item" data-tab="rencana" style="cursor:pointer"><span class="chk"></span><div><b>'+esc(nx.title)+'</b><p>'+fmt(nx.date)+'</p></div></div>':'<div class="empty"><span>🌼</span>Belum ada rencana. Santai dulu ya.</div>')+
+ cmdCard()+'<h3 class="sh">Rencana berikutnya</h3>'+(nx?'<div class="item" data-tab="rencana" style="cursor:pointer"><span class="chk"></span><div><b>'+esc(nx.title)+'</b><p>'+fmt(nx.date)+'</p></div></div>':'<div class="empty"><span>🌼</span>Belum ada rencana. Santai dulu ya.</div>')+
  '<h3 class="sh">Cerita terakhir</h3>'+(last?'<div class="item" data-tab="cerita" style="cursor:pointer"><span class="ico">'+esc(last.mood)+'</span><div><b>'+esc(last.title||'Tanpa judul')+'</b><p>'+esc(last.text||'…')+'</p></div></div>':'<div class="empty"><span>📝</span>Belum ada cerita. Yuk tulis satu.</div>')+
  '</section>'}
 
@@ -1268,19 +1271,198 @@ setInterval(function(){decay();checkPet();if(Math.random()<.25)say(SAYS[Math.flo
 setTimeout(checkPet,4000);
 /* === Asisten (keuangan, agenda, teka-teki): blok tambahan === */
 (function(){
- var MENU=[['home','🤖','Asisten AI'],['tx','💰','Keuangan'],['pl','🧾','Tagihan'],['td','✅','Tugas'],['cal','📅','Agenda'],['nt','📝','Catatan'],['hb','🔁','Rutinitas'],['fc','⏳','Fokus'],['tk','🧩','Teka-teki']],box=null;
- var oldAll=allFeatures;allFeatures=function(){return oldAll()+'<h3 class="sh">Asisten</h3><div class="allf">'+MENU.map(function(m){return '<button class="gt" data-act="asisten" data-v="'+m[0]+'"><span>'+m[1]+'</span>'+m[2]+'</button>'}).join('')+'</div>'};
+ var MENU=[['home','🤖','Asisten Keuangan'],['tx','💰','Keuangan'],['pl','🧾','Tagihan'],['cal','📅','Agenda'],['nt','📝','Catatan'],['hb','🔁','Rutinitas'],['fc','⏳','Fokus']],GAMEX=[['tk','🧩','Teka-teki']],box=null;
+ var oldAll=allFeatures;allFeatures=function(){return oldAll()+'<h3 class="sh">Asisten</h3><div class="allf">'+MENU.map(function(m){return '<button class="gt" data-act="asisten" data-v="'+m[0]+'"><span>'+m[1]+'</span>'+m[2]+'</button>'}).join('')+'<button class="gt" data-act="bukusaku"><span>📖</span>Buku saku</button></div>'};
+ var BUKU='<div class="grab"></div><h3>Buku saku</h3><p class="muted">Daftar perintah dan fitur yang tersedia. Sebutkan nama fitur di awal perintah supaya asisten tahu harus mencatat di mana.</p><div class="tpl"><b>Beranda</b><p class="muted">Tombol Mode Asisten Keuangan di atas untuk pindah ke mode keuangan. Menu Semua fitur berisi semua halaman.</p><b>Rencana</b><p class="muted">Catat rencana dengan tombol tambah: nama kegiatan, tanggal, jam pengingat, prioritas.</p><b>Mood</b><p class="muted">Atur mood hari ini dari Mood harian di Semua fitur.</p><b>Cerita, Kenangan, Panda</b><p class="muted">Tulis cerita harian, simpan foto kenangan, dan rawat Pandi dengan tombol di halaman Panda.</p><b>Mini game</b><p class="muted">Bambu, Ingat kartu, Gelembung, dan Teka-teki (kuis) ada di satu tempat.</p><b>Asisten Keuangan</b><p class="muted">Catat: \"beli kopi 15 ribu\", \"tagihan listrik 200 ribu\". Hapus: \"hapus pengeluaran hari ini\". Ubah: \"ganti nama rekening BCA jadi Tabungan\". Tanya: \"sisa uang bulan ini berapa\".</p></div>'+'<div style="margin-top:14px"><button class="btn ghost" data-act="closeSheet">Tutup</button></div>';
+ACT.bukusaku=function(){openSheet(BUKU)};
  function shut(){if(!box)return;box.remove();box=null;inert(false);render()}
- ACT.asisten=function(d){if(box)return;var m=MENU.filter(function(x){return x[0]===d.v})[0]||MENU[0];
+ ACT.asisten=function(d){if(box)return;var m=MENU.concat(GAMEX).filter(function(x){return x[0]===d.v})[0]||MENU[0];
   box=document.createElement('div');box.id='asst';box.setAttribute('role','dialog');box.setAttribute('aria-label',m[2]);
   box.innerHTML='<header><button type="button">‹ Kembali</button><b></b></header><iframe title="Asisten" allow="microphone; camera; autoplay"></iframe>';
   box.querySelector('b').textContent=m[1]+' '+m[2];box.querySelector('iframe').src='asisten.html#'+m[0];
   box.querySelector('button').onclick=function(e){e.stopPropagation();shut();sync()};
   document.body.appendChild(box);inert(true)};
+ var oldG=gameHTML;gameHTML=function(){var r=oldG();return r?r+'<button class="btn ghost" style="margin-top:10px" data-act="asisten" data-v="tk">🧩 Teka-teki (kuis)</button>':r};
  var oldWant=want;want=function(){return oldWant()+(box?1:0)};
  var oldPop=onPop;onPop=function(){if(!BUSY&&box){var w=box.querySelector('iframe').contentWindow;if(!(w.asstBack&&w.asstBack()))shut();sync();return}oldPop()};
  var oldInert=inert;inert=function(on){oldInert(on);if(box)box.inert=on&&LOCKED};
 })();
+/* === Asisten Cici v2: perintah teks/suara untuk semua fitur, satu penyimpanan === */
+var CMD_MSG='',CMD_R=null,CMD_LAST='',CMD_SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var CMD_TAB={beranda:'home',home:'home',panda:'panda',cerita:'cerita',rencana:'rencana',kenangan:'kenangan'};
+var CMD_LV={senang:4,sayang:4,tenang:3,capek:2,sedih:1,bingung:2};
+var PET_KEY={makan:'feed',kasih:'feed',main:'play',mandi:'bath',tidur:'sleep'};
+/* setiap fitur: koleksi data, nama tampil, field utama (t), boleh ditambah lewat suara (add), dan variabel pengisiannya (f) */
+var CFEAT={
+ rencana:{k:'todos',nm:'Rencana',t:'title',add:1,f:{nama:'title',tanggal:'date',jam:'time',prioritas:'pri'}},
+ cerita:{k:'entries',nm:'Cerita',t:'title',add:1,f:{judul:'title',isi:'text',mood:'mood'}},
+ mood:{k:'moods',nm:'Mood harian',t:'date',add:1,f:{tanggal:'date',perasaan:'mood',catatan:'note'}},
+ favorit:{k:'favs',nm:'Favorit',t:'name',add:1,f:{nama:'name',kategori:'cat',emoji:'emoji',catatan:'note'}},
+ impian:{k:'dreams',nm:'Daftar impian',t:'title',add:1,f:{judul:'title',deskripsi:'desc',kategori:'cat',target:'target',emoji:'emoji',status:'status'}},
+ kapsul:{k:'capsules',nm:'Kapsul waktu',t:'title',add:1,f:{judul:'title',isi:'text',buka:'open'}},
+ voice:{k:'voices',nm:'Voice diary',t:'title',add:0,f:{judul:'title',catatan:'note'}},
+ kenangan:{k:'photos',nm:'Kenangan',t:'cap',add:0,f:{keterangan:'cap'}},
+ siklus:{k:'periods',nm:'Siklus haid',t:'start',add:1,f:{mulai:'start',selesai:'end'}},
+ pengingat:{k:'alerts',nm:'Pengingat',t:'msg',add:0,f:{}}
+};
+var CMD_DEF={rencana:{done:false,pri:'',time:'',date:''},cerita:{mood:'😊'},favorit:{cat:'',emoji:'',note:''},impian:{status:'',desc:'',cat:'',target:'',emoji:'',done:''},kapsul:{},voice:{},kenangan:{},siklus:{end:''},pengingat:{}};
+function cmdDay(w){w=String(w||'').toLowerCase().trim();if(/^\d{4}-\d{2}-\d{2}$/.test(w))return w;var m={'hari ini':0,besok:1,lusa:2,kemarin:-1};if(!(w in m))return null;var d=new Date();d.setDate(d.getDate()+m[w]);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function cmdData(f,d){
+ var c=CFEAT[f],o={};d=d||{};
+ Object.keys(c.f).forEach(function(k){if(d[k]!==undefined&&String(d[k]).trim()!=='')o[c.f[k]]=String(d[k]).trim()});
+ ['date','start','end','open','target'].forEach(function(k){if(o[k]){var dd=cmdDay(o[k]);if(dd)o[k]=dd}});
+ if(o.time)o.time=o.time.replace('.',':');
+ if(o.status){o.status=ST.filter(function(x){return x.toLowerCase()===o.status.toLowerCase()})[0]||ST[0]}
+ return o;
+}
+function cmdFind(f,cari){var c=CFEAT[f],q=String(cari||'').toLowerCase().trim();if(!q)return [];return S[c.k].filter(function(x){return String(x[c.t]||'').toLowerCase().indexOf(q)>=0})}
+function cmdMood(a){
+ var d=a.data||{},dt=cmdDay(d.tanggal||'hari ini')||today(),pn=String(d.perasaan||'').toLowerCase(),md=MOODS.filter(function(m){return m[1].toLowerCase()===pn})[0],mo=moodOn(dt);
+ if(a.aksi==='hapus'){if(!mo)return 'Belum ada mood di tanggal itu.';S.moods=S.moods.filter(function(x){return x!==mo});return 'Mood '+fmt(dt)+' dihapus.'}
+ if(pn&&!md)return 'Mood itu belum saya kenal. Pilihan: senang, sayang, tenang, capek, sedih, bingung.';
+ var v={mood:md?md[0]:(mo?mo.mood:'😊'),level:md?CMD_LV[pn]:(mo?mo.level:3),note:d.catatan||(mo?mo.note:''),cause:mo?mo.cause:''};
+ if(mo)Object.assign(mo,v);else S.moods.push(Object.assign({id:uid(),date:dt},v));
+ return 'Mood '+(md?md[1].toLowerCase()+' ':'')+'dicatat untuk '+fmt(dt)+'.';
+}
+function cmdApply(a){
+ var f=a.fitur,aksi=a.aksi,c=CFEAT[f];
+ if(f==='mood')return cmdMood(a);
+ if(!c)return 'Fitur itu belum saya kenal.';
+ if(aksi==='tambah'){
+  if(!c.add)return c.nm+' perlu dibuat lewat menunya (rekam atau pilih foto).';
+  var o=Object.assign({id:uid()},CMD_DEF[f]||{},cmdData(f,a.data));
+  if(f!=='rencana'&&f!=='siklus'&&!o.date)o.date=today();
+  if(f==='cerita')o.t=Date.now();
+  if(f==='impian'&&!o.status)o.status=ST[0];
+  if(f==='siklus'){if(!o.start)return 'Tanggal mulai haid diisi dulu ya.';if(o.start>today())return 'Tanggal di masa depan belum bisa dicatat.';if(o.end&&o.end<o.start)return 'Tanggal selesai tidak boleh sebelum mulai.'}
+  else if(!o[c.t])return 'Isi nama atau judul '+c.nm.toLowerCase()+' dulu ya.';
+  if(f==='kapsul'&&(!o.text||!o.open))return 'Kapsul waktu butuh isi surat dan tanggal buka.';
+  S[c.k].push(o);return c.nm+' "'+(o[c.t]||fmt(o[c.t]))+'" ditambahkan.';
+ }
+ if(aksi==='bersihkan_selesai'){
+  if(f!=='rencana')return 'Hanya rencana yang bisa dibersihkan sekaligus.';
+  var n0=S.todos.length;S.todos=S.todos.filter(function(t){return!t.done});return 'Menghapus '+(n0-S.todos.length)+' rencana yang sudah selesai.';
+ }
+ var list=cmdFind(f,a.cari||(a.data&&a.data[c.t]));
+ if(!list.length)return c.nm+' itu tidak ditemukan.';
+ if(aksi==='ubah'){var nd=cmdData(f,a.data);list.forEach(function(x){Object.assign(x,nd)});return c.nm+' diubah.'}
+ if(aksi==='selesai'){
+  if(f==='rencana')list.forEach(function(x){x.done=true});
+  else if(f==='impian')list.forEach(function(x){x.status=ST[2];x.done=today()});
+  else return c.nm+' tidak punya tanda selesai.';
+  return c.nm+' ditandai selesai.';
+ }
+ if(aksi==='hapus'){S[c.k]=S[c.k].filter(function(x){return list.indexOf(x)<0});return c.nm+' dihapus ('+list.length+').'}
+ return 'Aksi itu belum saya kenal untuk '+c.nm.toLowerCase()+'.';
+}
+function cmdRun(acts){
+ var msgs=[],fin=null,goTab=null,pet=null,sym=false;
+ acts.forEach(function(a){
+  var f=a.fitur;
+  if(f==='keuangan'||a.aksi==='keuangan'){fin=a.cari||CMD_LAST;return}
+  if(f==='buka'||a.aksi==='buka'){goTab=CMD_TAB[String(a.cari||'').toLowerCase()]||null;if(!goTab)msgs.push('Halaman itu belum ada.');return}
+  if(f==='gejala'){sym=true;msgs.push('Lengkapi gejala di formulir yang terbuka.');return}
+  if(f==='panda'){
+   if(a.aksi==='ganti_nama'){var n=String((a.data&&a.data.nama)||'').trim().slice(0,20);if(n){S.pet.name=n;msgs.push('Nama Pandi sekarang '+n+'.')}else msgs.push('Nama barunya apa?');return}
+   var k=PET_KEY[String(a.cari||'').toLowerCase()]||String(a.cari||'');
+   if(ACTS[k])pet=k;else msgs.push('Pandi belum bisa dirawat seperti itu.');
+   return;
+  }
+  var r=cmdApply(a);if(r)msgs.push(r);
+ });
+ save();
+ render();
+ if(pet)doAct(pet);
+ if(goTab)go(goTab);
+ if(sym)symForm();
+ if(fin!==null){
+  ACT.asisten({v:'home'});
+  setTimeout(function(){var fr=document.querySelector('#asst iframe');if(fr&&fr.contentWindow)fr.contentWindow.postMessage({cmd:fin},'*')},1500);
+  msgs.push('Membuka Asisten Keuangan.');
+ }
+ return msgs.join(' ');
+}
+function cmdLocal(t){
+ var m;
+ if(m=t.match(/^(?:tambah|catat|buat)\s+rencana\s+(.+?)(?:\s+(hari ini|besok|lusa|\d{4}-\d{2}-\d{2}))?(?:\s+jam\s+(\d{1,2}[:.]\d{2}))?$/i))
+  return [{fitur:'rencana',aksi:'tambah',data:{nama:m[1],tanggal:m[2]||'',jam:m[3]||''}}];
+ if(m=t.match(/^rencana\s+(selesai|hapus)\s+(.+)$/i))return [{fitur:'rencana',aksi:m[1].toLowerCase()==='selesai'?'selesai':'hapus',cari:m[2]}];
+ if(/^hapus\s+rencana\s+selesai$/i.test(t))return [{fitur:'rencana',aksi:'bersihkan_selesai'}];
+ if(m=t.match(/^mood\s+(hari ini|kemarin|besok)?\s*(senang|sayang|tenang|capek|sedih|bingung)\b/i))return [{fitur:'mood',aksi:'atur',data:{tanggal:m[1]||'hari ini',perasaan:m[2]}}];
+ if(m=t.match(/^(?:catat|tulis)\s+cerita\s*[:\-]?\s*(.+)$/i)){var b=m[1],k=b.indexOf(':');return [{fitur:'cerita',aksi:'tambah',data:{judul:k>0?b.slice(0,k).trim():'',isi:k>0?b.slice(k+1).trim():b.trim()}}]}
+ if(m=t.match(/^hapus\s+cerita\s+(.+)$/i))return [{fitur:'cerita',aksi:'hapus',cari:m[1]}];
+ if(m=t.match(/^tambah\s+(favorit|impian)\s+(.+)$/i))return [{fitur:m[1].toLowerCase(),aksi:'tambah',data:m[1].toLowerCase()==='favorit'?{nama:m[2]}:{judul:m[2]}}];
+ if(m=t.match(/^hapus\s+(favorit|impian|kapsul|pengingat|kenangan|voice)\s+(.+)$/i))return [{fitur:m[1].toLowerCase(),aksi:'hapus',cari:m[2]}];
+ if(m=t.match(/^ubah\s+(rencana|cerita|impian|favorit)\s+(.+?)\s+jadi\s+(.+)$/i)){var tk={rencana:'nama',cerita:'judul',impian:'judul',favorit:'nama'}[m[1].toLowerCase()],d={};d[tk]=m[3];return [{fitur:m[1].toLowerCase(),aksi:'ubah',cari:m[2],data:d}]}
+ if(m=t.match(/^(?:rawat|beri|kasih)\s+(makan|main|mandi|tidur)$/i))return [{fitur:'panda',aksi:'rawat',cari:m[1].toLowerCase()}];
+ if(m=t.match(/^ganti\s+nama\s+panda\s+jadi\s+(.+)$/i))return [{fitur:'panda',aksi:'ganti_nama',data:{nama:m[1]}}];
+ if(m=t.match(/^(?:buka|pergi ke)\s+(\w+)$/i))if(CMD_TAB[m[1].toLowerCase()])return [{fitur:'buka',aksi:'buka',cari:m[1]}];
+ return null;
+}
+var CMD_MODELS=['gemini-3.5-flash-lite','gemini-2.5-flash-lite','gemini-3.8-flash'];
+function cmdKey(){try{return(JSON.parse(localStorage.getItem('ck.ui'))||{}).key||''}catch(e){return ''}}
+function cmdAi(text){
+ var key=cmdKey();if(!key)return Promise.reject('nokey');
+ var pr='Kamu asisten aplikasi Cici\'s Little World. Balas JSON saja: {"actions":[{"fitur":"...","aksi":"...","cari":"","data":{}}],"reply":"kalimat singkat bahasa Indonesia"}. '
+ +'fitur dan data: rencana(nama,tanggal,jam,prioritas) | cerita(judul,isi,mood) | mood(tanggal,perasaan: senang|sayang|tenang|capek|sedih|bingung,catatan) | favorit(nama,kategori,emoji,catatan) | impian(judul,deskripsi,kategori,target,emoji,status) | kapsul(judul,isi,buka) | voice(judul,catatan) | kenangan(keterangan) | siklus(mulai,selesai) | gejala(tanggal,catatan) | pengingat | panda(aksi rawat dengan cari: makan|main|mandi|tidur; aksi ganti_nama dengan data.nama) | buka(cari: beranda|panda|cerita|rencana|kenangan) | keuangan (uang, tagihan, anggaran, rekening, utang, target tabungan: cari berisi kalimat aslinya). '
+ +'aksi: tambah | ubah | hapus | selesai | atur | rawat | ganti_nama | bersihkan_selesai | buka | keuangan. cari = judul atau nama item yang dicari untuk ubah, hapus, selesai. Tanggal: hari ini, besok, lusa, kemarin, atau YYYY-MM-DD. Hari ini '+today()+'. Perintah pengguna: '+text;
+ function call(i){
+  if(i>=CMD_MODELS.length)return Promise.reject('busy');
+  return fetch('https://generativelanguage.googleapis.com/v1beta/interactions',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({model:CMD_MODELS[i],input:pr,store:false,generation_config:{thinking_level:'low'}})})
+   .then(function(r){if(!r.ok)throw r.status;return r.json()})
+   .then(function(d){var o='';d.steps.forEach(function(p){if(p.type==='model_output')(p.content||[]).forEach(function(c){o+=c.text||''})});return JSON.parse(o.match(/\{[\s\S]*\}/)[0])})
+   .catch(function(){return call(i+1)});
+ }
+ return call(0);
+}
+function cmdSay(msg){CMD_MSG=msg||'';var o=$('#cmdOut');if(o)o.textContent=CMD_MSG;if(msg)toast(msg.length>120?msg.slice(0,117)+'...':msg)}
+function cmdHandle(text){
+ var t=String(text||'').trim();
+ if(!t){toast('Tulis atau bicara dulu ya');return}
+ var i=$('#cmdIn');if(i)i.value='';
+ CMD_LAST=t;
+ var acts=cmdLocal(t);
+ if(acts){cmdSay(cmdRun(acts));return}
+ cmdSay('Sedang saya pahami...');
+ cmdAi(t).then(function(j){
+  var msg=cmdRun(j.actions||[]);
+  cmdSay((msg?msg+' ':'')+(j.reply||''));
+ }).catch(function(e){
+  cmdSay(e==='nokey'?'Perintah ini belum saya kenal. Isi kunci Gemini di Pengaturan Asisten Keuangan agar kalimat bebas dipahami. Contoh perintah ada di Buku saku.':'Asisten sedang sibuk. Coba lagi sebentar lagi.');
+ });
+}
+function cmdMic(){
+ if(!CMD_SR){toast('Suara belum didukung di browser ini. Ketik perintahnya ya');return}
+ if(CMD_R){CMD_R.stop();return}
+ var r=new CMD_SR();r.lang='id-ID';r.interimResults=false;r.maxAlternatives=1;
+ r.onresult=function(e){var s=e.results[0][0].transcript;var i=$('#cmdIn');if(i)i.value=s;cmdHandle(s)};
+ r.onerror=function(){toast('Suara tidak terbaca, coba lagi')};
+ r.onend=function(){CMD_R=null;var b=$('#cmdMic');if(b)b.classList.remove('rec')};
+ CMD_R=r;var b=$('#cmdMic');if(b)b.classList.add('rec');
+ try{r.start()}catch(x){CMD_R=null}
+}
+function cmdCard(){return '<div class="card cmdc"><h3>Asisten Cici 🐼</h3><p class="muted">Catat, ubah, atau hapus semua fitur. Contoh: "tambah rencana makan malam besok jam 19:00", "mood hari ini senang", "catat cerita: hari ini hujan", "rawat makan", "buka panda".</p><div class="cmdrow"><input id="cmdIn" placeholder="Tulis perintah..." autocomplete="off"><button id="cmdMic" class="cmdbtn" data-act="cmdMic" aria-label="Bicara">🎙️</button><button class="cmdbtn go" data-act="cmdSend" aria-label="Kirim">➤</button></div><p class="muted" id="cmdOut">'+esc(CMD_MSG)+'</p></div>'}
+ACT.cmdSend=function(){var i=$('#cmdIn');cmdHandle(i?i.value:'')};
+ACT.cmdMic=function(){cmdMic()};
+var BUKU2='<div class="grab"></div><h3>Buku saku</h3><p class="muted">Ketik atau ucapkan perintah di kartu Asisten Cici. Variabel dalam tanda kurung boleh dilewati jika tidak perlu.</p>'
+ +'<div class="tpl">'
+ +'<b>Rencana</b><p class="muted">tambah rencana [nama] [besok|lusa|hari ini|YYYY-MM-DD] [jam HH:MM] · rencana selesai [nama] · rencana hapus [nama] · ubah rencana [nama] jadi [nama baru] · hapus rencana selesai</p>'
+ +'<b>Mood harian</b><p class="muted">mood [hari ini|kemarin|besok] [senang|sayang|tenang|capek|sedih|bingung]</p>'
+ +'<b>Cerita</b><p class="muted">catat cerita [judul]: [isi] · hapus cerita [judul] · ubah cerita [judul] jadi [judul baru]</p>'
+ +'<b>Favorit</b><p class="muted">tambah favorit [nama] · hapus favorit [nama] · ubah favorit [nama] jadi [nama baru]</p>'
+ +'<b>Daftar impian</b><p class="muted">tambah impian [judul] · impian selesai [judul] · hapus impian [judul] · ubah impian [judul] jadi [judul baru]</p>'
+ +'<b>Kapsul waktu</b><p class="muted">Lewat AI: "buat kapsul waktu judul, isi suratnya, dibuka tanggal YYYY-MM-DD" · hapus kapsul [judul]</p>'
+ +'<b>Voice diary</b><p class="muted">Rekam lewat menunya. Perintah: hapus voice [judul] · ubah voice [judul] jadi [judul baru]</p>'
+ +'<b>Kenangan</b><p class="muted">Foto ditambah lewat menu. Perintah: hapus kenangan [keterangan] · ubah kenangan [keterangan] jadi [keterangan baru]</p>'
+ +'<b>Siklus haid</b><p class="muted">Lewat AI: "catat siklus mulai YYYY-MM-DD selesai YYYY-MM-DD" · hapus siklus [tanggal mulai]</p>'
+ +'<b>Gejala</b><p class="muted">"catat gejala" membuka formulir gejala dengan tanggal hari ini.</p>'
+ +'<b>Pengingat</b><p class="muted">hapus pengingat [pesan]</p>'
+ +'<b>Panda</b><p class="muted">rawat makan · rawat main · rawat mandi · rawat tidur · ganti nama panda jadi [nama]</p>'
+ +'<b>Buka halaman</b><p class="muted">buka beranda · buka panda · buka cerita · buka rencana · buka kenangan</p>'
+ +'<b>Asisten Keuangan</b><p class="muted">Kalimat keuangan seperti "beli kopi 15 ribu" akan dibuka di Asisten Keuangan.</p>'
+ +'<b>Kalimat bebas</b><p class="muted">Kalimat lain dipahami AI jika kunci Gemini sudah diisi di Pengaturan Asisten Keuangan.</p>'
+ +'</div><div style="margin-top:14px"><button class="btn ghost" data-act="closeSheet">Tutup</button></div>';
+ACT.bukusaku=function(){openSheet(BUKU2)};
 history.replaceState({d:0},'');sync();window.addEventListener('popstate',onPop);
 (function(){var sp=$('#splash');if(!sp)return;var hide=function(){if(sp.classList.contains('out'))return;sp.classList.add('out');setTimeout(function(){sp.remove()},700)};
  $('#sp-panda').innerHTML=SVG;
@@ -1319,9 +1501,7 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();})()
    Visual-only override. Existing markup and application logic stay intact.
    ========================================================= */
 :root,
-:root[data-theme="dark"],
 :root[data-skin],
-:root[data-skin][data-theme="dark"],
 :root[data-tod] {
   color-scheme: light !important;
   --p:#CBB8F5 !important;
@@ -1424,5 +1604,45 @@ input:focus,textarea:focus,select:focus { border-color:#B9A5E8 !important; outli
   section { padding:13px !important; }
 }
 
+/* MODE GELAP: aturan khusus, dipasang setelah aturan terang agar menang */
+:root[data-theme="dark"] {
+  color-scheme: dark !important;
+  --p:#8E74D6 !important; --pd:#B9A6F0 !important; --pl:#2B2540 !important; --pk:#5A2A4A !important;
+  --ink:#ECE8F7 !important; --mut:#A29BBE !important; --bg:#161423 !important; --card:#221E33 !important;
+  --sh:0 5px 18px rgba(0,0,0,.35) !important;
+}
+:root[data-theme="dark"] html, :root[data-theme="dark"] body { background:#161423 !important; color:#ECE8F7 !important; }
+:root[data-theme="dark"] body { background:#161423 !important; }
+:root[data-theme="dark"] .top { background:#161423 !important; color:#ECE8F7 !important; }
+:root[data-theme="dark"] .top small, :root[data-theme="dark"] .top .desc { color:#A29BBE !important; }
+:root[data-theme="dark"] .top h1, :root[data-theme="dark"] .card h3, :root[data-theme="dark"] .tile b, :root[data-theme="dark"] .item b { color:#ECE8F7 !important; }
+:root[data-theme="dark"] .card, :root[data-theme="dark"] .tile, :root[data-theme="dark"] .item, :root[data-theme="dark"] .empty,
+:root[data-theme="dark"] .tiles>div, :root[data-theme="dark"] .acts button, :root[data-theme="dark"] .grid button {
+  background:#221E33 !important; border:1px solid #332D49 !important; color:#ECE8F7 !important; box-shadow:none !important;
+}
+:root[data-theme="dark"] .muted, :root[data-theme="dark"] .item p, :root[data-theme="dark"] .tile small, :root[data-theme="dark"] .acts small, :root[data-theme="dark"] .m em { color:#A29BBE !important; }
+:root[data-theme="dark"] .btn, :root[data-theme="dark"] .fab { background:#8E74D6 !important; color:#fff !important; }
+:root[data-theme="dark"] .btn.ghost, :root[data-theme="dark"] .chip, :root[data-theme="dark"] .chips .chip { background:#2B2540 !important; color:#C9BDF0 !important; }
+:root[data-theme="dark"] .btn.danger { background:#4A2236 !important; color:#F5B6D2 !important; }
+:root[data-theme="dark"] input, :root[data-theme="dark"] textarea, :root[data-theme="dark"] select {
+  background:#2A2540 !important; color:#ECE8F7 !important; border:1px solid #3B3456 !important;
+}
+:root[data-theme="dark"] .bar { background:#2B2540 !important; }
+:root[data-theme="dark"] .dy.act, :root[data-theme="dark"] .chip.on { background:#8E74D6 !important; color:#fff !important; }
+:root[data-theme="dark"] .game { background:#1C1930 !important; }
+:root[data-theme="dark"] #nav { background:rgba(22,20,35,.96) !important; border-top:1px solid #332D49 !important; }
+:root[data-theme="dark"] #nav button { color:#A29BBE !important; }
+:root[data-theme="dark"] #nav button.on { background:#2B2540 !important; color:#C9BDF0 !important; }
+:root[data-theme="dark"] #ov .sheet, :root[data-theme="dark"] #ask .sheet { background:#221E33 !important; color:#ECE8F7 !important; border:1px solid #332D49 !important; }
+:root[data-theme="dark"] .petsticky { background:#161423 !important; }
+:root[data-theme="dark"] .quote { background:#2B2540 !important; color:#ECE8F7 !important; }
+:root[data-theme="dark"] .quote p, :root[data-theme="dark"] .quote small { color:#C9BDF0 !important; }
+:root[data-theme="dark"] .ic { background:#2B2540 !important; color:#C9BDF0 !important; }
+:root[data-theme="dark"] .ic svg { stroke:#C9BDF0 !important; }
+:root[data-theme="dark"] .stage { background:#1C1930 !important; }
+:root[data-theme="dark"] .tiles .tile:nth-child(n), :root[data-theme="dark"] .acts button:nth-child(n) { background:#221E33 !important; }
+
+.sw-mode{display:inline-flex;margin-top:8px;padding:6px 12px;border-radius:99px;background:var(--pl);color:var(--pd);border:1px solid var(--pd);font-weight:900;font-size:13px}
+.cmdc h3{margin-bottom:4px}.cmdrow{display:flex;gap:8px;margin-top:10px;align-items:center}.cmdrow input{flex:1;min-width:0}.cmdbtn{width:46px;height:46px;border-radius:14px;background:var(--pl);display:grid;place-items:center;font-size:18px;flex:none;color:var(--pd)}.cmdbtn.go{background:var(--p);color:#fff}.cmdbtn.rec{background:var(--pk)}#cmdOut{margin-top:8px;min-height:1em}
 </style>
 </body></html>
