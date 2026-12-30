@@ -1,5 +1,5 @@
-const C='cicis-v23';
-const A=['./','index.html','asisten.html','games.js','panda.js','manifest.webmanifest','icon-192.png','icon-512.png'];
+const C='cicis-v29';
+const A=['./','index.html','asisten.html','games.js','panda.js','bg-day.svg','bg-home.svg','bg-night.svg','g-bath.gif','g-eat.gif','g-idle.gif','g-play.gif','g-sit.gif','g-sleep.gif','g-wave.gif','p-bamboo.webp','p-boba.webp','p-box.webp','p-cal.webp','p-cheer.webp','p-cry.webp','p-heart.webp','p-hoodie.webp','p-party.webp','p-scooter.webp','p-sit.webp','p-sleep.webp','p-star.webp','p-wave.webp','p-wow.webp','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('cicis-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);

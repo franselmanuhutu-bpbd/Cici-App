@@ -127,6 +127,7 @@ label{display:block;font-size:13px;font-weight:800;color:var(--mut);margin:12px 
 .petsticky{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -16px;padding:10px 16px 12px;border-radius:0 0 28px 28px;box-shadow:0 10px 20px rgba(155,122,232,.16);text-align:center}
 .petsticky .hint{margin-top:0}
 .petsticky .acts{padding:8px 0 0}
+@media(prefers-reduced-motion:reduce){#pw svg{opacity:1}#pw img.gp{display:none}}
 @keyframes bob{50%{transform:translateY(-8px)}}
 .bell{position:absolute;right:18px;top:calc(env(safe-area-inset-top) + 18px);width:44px;height:44px;border-radius:16px;background:rgba(255,255,255,.25);font-size:20px;display:grid;place-items:center;z-index:2;transition:transform .2s}
 .bell:active{transform:scale(.9)}
@@ -1673,4 +1674,124 @@ body #vfab{position:fixed!important;left:auto!important;top:auto!important;right
 @media(min-width:600px){body nav#nav{left:calc(50% - 260px);right:auto;width:460px}body #vfab{right:calc(50% - 274px)!important}}
 section:has(>.hero)>.card2x:has(.stage)>small{display:block;line-height:1.5}
 </style>
+<style id="ref-home">
+body[data-m]{background:linear-gradient(180deg,#e6dbff,#f4efff 45%,#faf8ff) fixed}
+#ref{display:none;order:0}
+body[data-m=home] section:has(>.hero)>:not(#ref),body[data-m=home] .top .ham,body[data-m=games] section:has(>.hero)>*,body[data-m=games] .top .ham,body[data-m=more] #refbell,body:not([data-m=home]) #refbell{display:none!important}
+body[data-m=home] #ref{display:block}
+body[data-m=games] section:has(>.hero)>.gms,body[data-m=games] section:has(>.hero)>h3:has(+.gms){display:grid!important}
+body[data-m=more] #refmore{display:flex!important;order:0;gap:10px;margin-bottom:12px}
+#refmore{display:none}
+#refmore button,#ref button{font:inherit;color:var(--ink);border:1px solid var(--ln);background:var(--card);border-radius:18px;box-shadow:0 10px 24px -18px var(--p)}
+#refmore button{flex:1;min-height:48px;font-weight:700}
+#refbell{margin-left:auto;width:44px;height:44px;border:0;background:none;font-size:22px}
+body[data-m=home] .top{display:flex;align-items:center}
+body[data-m=home] .top>div:first-child{display:flex;flex-direction:column-reverse}
+#ref .art{display:block;width:100%;border:0!important;background:none!important;box-shadow:none!important;padding:0}
+#ref .art img{width:100%;display:block;border-radius:28px;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+#ref q{display:block;text-align:center;font-weight:700;font-size:15px;line-height:1.5;margin:-14px auto 14px;max-width:230px;position:relative}
+#ref .two{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+#ref .two button{padding:12px 14px;text-align:left;min-height:72px;display:flex;flex-direction:column;justify-content:center}
+#ref .two small{font-size:11px}#ref .two b{font-size:16px;line-height:1.4}
+#ref header{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 8px}
+#ref header b{font-size:15px}#ref header button{border:0;background:none;box-shadow:none;font-size:12px;font-weight:700;color:var(--p)}
+#ref .box{background:var(--card);border-radius:20px;padding:4px 14px;box-shadow:0 10px 24px -18px var(--p)}
+#ref .box>*{border-bottom:1px solid var(--pl)}#ref .box>:last-child{border:0}
+#ref .mem{display:flex;gap:14px;align-items:center;width:100%;padding:8px;text-align:left}
+#ref .mem img,#ref .mem i{width:44%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:var(--pl);display:grid;place-items:center;font-style:normal;font-size:26px}
+#ref .mem small{display:block;color:var(--mut)}
+body nav#nav::before,body nav#nav::after{display:none!important}
+body nav#nav button{background:transparent!important;color:var(--mut)!important}
+body nav#nav button.on{background:var(--pl)!important;color:var(--p)!important}
+body[data-m=home] .top #refbell{margin-left:auto}
+body nav#nav button :is(span,svg,path){color:var(--p)!important;stroke:currentColor!important;fill:none!important;background:none!important;opacity:1!important;visibility:visible!important}
+body nav#nav button:not(.on) :is(span,svg,path){color:var(--mut)!important}
+#ref .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+#ref .stats button{padding:11px 14px;text-align:left;min-width:0}
+#ref .stats b{display:block;font-size:19px}#ref .stats small{display:block;font-size:11.5px;color:var(--mut);line-height:1.3}
+#ref .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#ref .quick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:82px;padding:8px 2px;font-size:11px;font-weight:700;line-height:1.2;text-align:center}
+#ref .quick .ic{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--pl);color:var(--p);margin:0}
+#ref .quick svg{width:20px;height:20px}#ref .quick small{font-size:11px}
+#ref .stats>:last-child:nth-child(odd){grid-column:1/-1}
+#ref .stagep{display:flex;justify-content:center;align-items:flex-end;height:190px;border-radius:28px;background:radial-gradient(ellipse at 50% 110%,#fff 30%,transparent 62%),linear-gradient(160deg,#d9caff,#f8dcee)}
+#ref .stagep img{width:auto!important;border-radius:0!important;-webkit-mask-image:none!important;mask-image:none!important;height:165px;max-width:90%;object-fit:contain;margin-bottom:12px;animation:bob 6s ease-in-out infinite}
+#ref q{margin-top:10px}
+#ref .two img{width:38px;height:38px;object-fit:contain;float:left}
+#ref .two button{display:block}#ref .two b,#ref .two small{display:block;margin-left:46px}
+#ref .quick img{width:46px;height:44px;object-fit:contain}
+#ref .mem i img{width:90%;height:90%;aspect-ratio:auto;object-fit:contain;background:none}
+#refgame{display:none}
+body[data-m=games] section:has(>.hero)>#refgame{display:flex!important;align-items:center;gap:12px;order:0;margin-bottom:10px;padding:10px 16px;border-radius:24px;background:var(--card);font-size:16px}
+#refgame img{width:84px;height:84px;object-fit:contain}
+#ref .stagep{height:230px;background-size:cover!important;background-position:center bottom!important}
+#ref .stagep.day{background:url('bg-day.svg')}#ref .stagep.night{background:url('bg-night.svg')}
+#ref .stagep img{height:200px!important;margin-bottom:0;animation:none!important}
+body .app .stage{background:url('bg-home.svg') center bottom/cover!important}
+#pw{position:relative}#pw svg{opacity:0}
+#pw img.gp{position:absolute;left:50%;bottom:0;height:110%;transform:translateX(-50%);pointer-events:none}
+#ref .fin{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:16px;font-size:15px}#ref .fin span{margin-left:auto}
+#ref .act{padding:10px 14px}#ref .act .loghead{display:none}
+</style>
+<script id="ref-home-js">
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)},b=document.body,mode='home',sig='';
+var nav=$('#nav'),nb=function(t){return $('[data-tab="'+t+'"]',nav)};
+function A(k){var u=(window.PANDA||{})[k]||'p-'+k+'.webp';return'<img class="pi" src="'+u+'" alt="">'}
+var MOOD=[['sayang','heart'],['sedih','cry'],['ngantuk','sleep'],['lelah','sleep'],['bingung','wow'],['pikir','wow'],['senang','cheer'],['bahagia','cheer'],['tenang','sit']];
+function mp(t){t=t.toLowerCase();for(var i=0;i<MOOD.length;i++)if(t.indexOf(MOOD[i][0])>=0)return MOOD[i][1];return'wave'}
+var ICON=[['mood','cheer'],['habit','bamboo'],['syukur','heart'],['cerita','hoodie'],['rencana','cal'],['siklus','sleep'],['rekap','star'],['pengingat','wow']];
+function G(k){return(window.PANDA||{})['g-'+k]||'g-'+k+'.gif'}
+function pet(k){var w=$('#pw');if(!w)return;var i=$('img.gp',w);if(!i){i=document.createElement('img');i.className='gp';i.alt='';w.appendChild(i);i.dataset.k=''}if(i.dataset.k!==k){i.dataset.k=k;i.src=G(k)}}
+var back;document.addEventListener('click',function(e){var t=e.target.closest('button');if(!t||t.closest('nav'))return;var m=t.textContent.match(/Beri makan|Ajak main|Mandikan|Tidur/);if(!m||!$('#pw'))return;var k={'Beri makan':'eat','Ajak main':'play',Mandikan:'bath',Tidur:'sleep'}[m[0]];setTimeout(function(){pet(k);clearTimeout(back);back=setTimeout(function(){pet('idle')},4000)},90)},true);
+function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function go(m){nb('home').click();mode=m;draw();scrollTo(0,0)}
+var extra=[['games','Permainan','M6 8h12a4 4 0 014 4v2a3 3 0 01-5 2H7a3 3 0 01-5-2v-2a4 4 0 014-4zM8 11v4M6 13h4M16 13h.1'],['more','Lainnya','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z']].map(function(x){
+ var e=document.createElement('button');e.type='button';e.dataset.ref=x[0];e.innerHTML='<span><svg viewBox="0 0 24 24"><path d="'+x[2]+'"/></svg></span>'+x[1];
+ e.onclick=function(ev){ev.stopPropagation();go(x[0])};nav.appendChild(e);return e});
+nb('rencana').style.display=nb('kenangan').style.display='none';
+nav.addEventListener('click',function(e){var t=e.target.closest('[data-tab]');if(t&&e.isTrusted){mode='home';setTimeout(draw,50)}},true);
+function latest(){try{for(var i=0;i<localStorage.length;i++){var d=JSON.parse(localStorage.getItem(localStorage.key(i))||'null');if(d&&d.photos)return d.photos[0]}}catch(e){}}
+function draw(){
+ var pw=$('#pw');if(pw&&!$('img.gp',pw))pet('idle');
+ var hero=$('.hero'),sec=hero&&hero.parentNode;
+ if(!sec){extra.forEach(function(e){e.classList.remove('on')});delete b.dataset.m;sig='';return}
+ b.dataset.m=mode;
+ if(!gb.parentNode||gb.parentNode!==sec)sec.prepend(gb);
+ extra.forEach(function(e){e.classList.toggle('on',e.dataset.ref===mode)});
+ nb('home').classList.toggle('on',mode==='home');
+ var r=$('#ref',sec),more=$('#refmore',sec);
+ if(!r){r=document.createElement('div');r.id='ref';sec.prepend(r);sig='';
+  more=document.createElement('div');more.id='refmore';more.innerHTML='<button>🗓️ Rencana</button><button>🖼️ Kenangan</button>';
+  more.children[0].onclick=function(){nb('rencana').click()};more.children[1].onclick=function(){nb('kenangan').click()};sec.prepend(more)}
+ if(!$('#refbell')){var bl=document.createElement('button');bl.id='refbell';bl.dataset.act='alerts';bl.setAttribute('aria-label','Notifikasi');bl.textContent='🔔';$('.top').appendChild(bl)}
+ var plan=$('.hero+.duo>.card2x',sec),mood=$('.card2x.mid>b',sec),n=$('.hero .h2 b'),p=latest();
+ var mt=mood&&mood.textContent.indexOf(':')>0?mood.textContent.split(':')[1].trim():'Pilih mood';
+ var list=plan?[].slice.call(plan.children,1).map(function(c){return c.outerHTML}).join(''):'';
+ var src=p&&/^data:image/.test(p.src)?p.src:'';
+ var h2=[].slice.call(sec.querySelectorAll('.hero .h2>*'));
+ var pct=$('.hero .h1 strong',sec),note=$('.hero .h1 span',sec),lv=$('.stage~small',sec),log=$('.log',sec),tiles=[].slice.call(($('.allf',sec)||b).querySelectorAll(':scope>.gt'),0,8);
+ var stat=function(go,v,l){return'<button data-go="'+go+'"><b>'+esc(v)+'</b><small>'+esc(l)+'</small></button>'};
+ var info=stat('more',pct&&pct.textContent,'Progres hari ini · '+(note?note.textContent:''))+stat('panda','Pandi',lv?lv.textContent:'Panda')+h2.slice(1).map(function(x){var v=$('b',x),l=$('small',x);return stat('more',v&&v.textContent,l&&l.textContent)}).join('');
+ var quick=tiles.map(function(t,i){var h=t.innerHTML,x=t.textContent.toLowerCase();ICON.some(function(c){if(x.indexOf(c[0])>=0){h=A(c[1])+'<small>'+esc(t.textContent.trim())+'</small>';return true}});return'<button data-q="'+i+'">'+h+'</button>'}).join('');
+ var act=log?log.innerHTML:'';
+ if(tiles.length%4)quick+='<button data-act="alerts">'+A('wow')+'<small>Pengingat</small></button>';
+ var key=[mt,n&&n.textContent,list,p&&p.id,info,quick,act].join('|');if(key===sig)return;sig=key;
+ r.innerHTML='<button class="art" data-go="panda" aria-label="Buka Panda"><span class="stagep '+((new Date).getHours()>=18||(new Date).getHours()<5?'night':'day')+'"><img src="'+G((new Date).getHours()>=18?'sit':'wave')+'" alt=""></span></button><q>Hari ini juga pasti menyenangkan!</q>'+
+ '<div class="two"><button data-go="more"><small>Mood Hari Ini</small>'+A(mp(mt))+'<b>'+esc(mt)+' ›</b></button><button data-go="rencana">'+A('cal')+'<b>'+esc(n&&n.textContent)+'</b><small>Rencana</small></button></div>'+
+ '<header><b>Ringkasan Hari Ini</b></header><div class="stats">'+info+'</div>'+
+ '<header><b>Rencana Hari Ini</b><button data-go="rencana">Lihat Semua ›</button></header><div class="box" id="refplan">'+list+'</div>'+
+ '<header><b>Kenangan Terbaru</b><button data-go="kenangan">Lihat Semua ›</button></header><button class="mem" data-go="kenangan">'+(src?'<img src="'+esc(src)+'" alt="">':'<i>'+A('box')+'</i>')+'<span><b>'+esc(p?p.cap||'Foto kenangan':'Belum ada kenangan')+'</b><small>'+esc(p?p.date:'Tambahkan foto pertama')+'</small></span></button>'+
+ '<button class="fin" data-go="fin">👛 <b>Asisten Keuangan</b><span>›</span></button>'+
+ '<header><b>Pintasan</b><button data-go="more">Semua Fitur ›</button></header><div class="quick">'+quick+'</div>'+
+ (act?'<header><b>Aktivitas Terbaru</b><button data-go="more">Lihat Semua ›</button></header><div class="box act">'+act+'</div>':'');
+ r.onclick=function(e){var q=e.target.closest('[data-q]');if(q){e.stopPropagation();tiles[q.dataset.q].click();return}
+  var g=e.target.closest('[data-go]');if(g){e.stopPropagation();var t=g.dataset.go;if(t==='fin'){var w=$('.top .sw button:not(.on)');if(w)w.click();return}t==='more'?go(t):nb(t).click();return}
+  var box=e.target.closest('#refplan');if(box){e.stopPropagation();var mine=[].slice.call(box.querySelectorAll('*')),real=[];[].slice.call(plan.children,1).forEach(function(c){real.push(c);real.push.apply(real,c.querySelectorAll('*'))});var t2=real[mine.indexOf(e.target)];if(t2)t2.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}
+}
+var gb=document.createElement('div');gb.id='refgame';gb.innerHTML=A('boba')+'<b>Ayo main bareng Pandi!</b>';
+var w;new MutationObserver(function(){clearTimeout(w);w=setTimeout(draw,60)}).observe($('.app'),{childList:true,subtree:true,characterData:true});draw();
+})();
+</script>
 </body></html>
