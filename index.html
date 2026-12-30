@@ -1716,7 +1716,7 @@ var $=function(s,r){return(r||document).querySelector(s)},b=document.body,mode='
 var nav=$('#nav'),nb=function(t){return $('[data-tab="'+t+'"]',nav)};
 var SV={cal:'<svg class="pi" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#ece3ff"/><rect x="11" y="13" width="26" height="24" rx="5" fill="#8b5fe0"/><path d="M13 21h22v12a3 3 0 01-3 3H16a3 3 0 01-3-3z" fill="#fff"/><path d="M18 10v7M30 10v7" stroke="#6b3fc0" stroke-width="3.5" stroke-linecap="round"/><path d="M17 26h3M23 26h3M29 26h3M17 31h3M23 31h3" stroke="#8b5fe0" stroke-width="3" stroke-linecap="round"/></svg>',
 box:'<svg class="pi" viewBox="0 0 120 110"><g fill="#2f2a3d"><circle cx="35" cy="22" r="14"/><circle cx="85" cy="22" r="14"/></g><ellipse cx="60" cy="47" rx="38" ry="33" fill="#fffdfb" stroke="#2f2a3d" stroke-width="2.5"/><g fill="#2f2a3d"><ellipse cx="45" cy="46" rx="9" ry="11" transform="rotate(30 45 46)"/><ellipse cx="75" cy="46" rx="9" ry="11" transform="rotate(-30 75 46)"/><ellipse cx="60" cy="56" rx="5" ry="3.5"/></g><g fill="#fff"><circle cx="47" cy="43" r="2.5"/><circle cx="73" cy="43" r="2.5"/></g><path d="M53 63q7 6 14 0" fill="none" stroke="#2f2a3d" stroke-width="2.5" stroke-linecap="round"/><g fill="#ffb3c7"><circle cx="31" cy="59" r="6"/><circle cx="89" cy="59" r="6"/></g><path d="M20 70h80l-6 36H26z" fill="#d9a870" stroke="#8a5f3a" stroke-width="2"/><path d="M20 70L6 60h22l12 10zM100 70l14-10H92L80 70z" fill="#e9bd87" stroke="#8a5f3a" stroke-width="2"/><g fill="#2f2a3d"><ellipse cx="38" cy="71" rx="10" ry="7"/><ellipse cx="82" cy="71" rx="10" ry="7"/></g><path d="M60 98c-9-6-10-13-4-14 2 0 4 2 4 3 0-1 2-3 4-3 6 1 5 8-4 14z" fill="#f28aa8"/></svg>'};
-function A(k){if(SV[k])return SV[k];var u=(window.PANDA||{})[k]||'p-'+k+'.webp';return'<img class="pi" src="'+u+'" alt="">'}
+function A(k){if(SV[k]&&k!=='cal'&&k!=='box')return SV[k];var u=(window.PANDA||{})[k]||'p-'+k+'.webp';return'<img class="pi" src="'+u+'" alt="">'}
 var MOOD=[['sayang','heart'],['sedih','cry'],['ngantuk','sleep'],['lelah','sleep'],['bingung','wow'],['pikir','wow'],['senang','cheer'],['bahagia','cheer'],['tenang','sit']];
 function mp(t){t=t.toLowerCase();for(var i=0;i<MOOD.length;i++)if(t.indexOf(MOOD[i][0])>=0)return MOOD[i][1];return'wave'}
 var ICON=[['mood','cheer'],['habit','bamboo'],['syukur','heart'],['cerita','hoodie'],['rencana','cal'],['siklus','sleep'],['rekap','star'],['pengingat','wow']];
@@ -1768,7 +1768,7 @@ function draw(){
  '<header><b>Ringkasan Hari Ini</b></header><div class="stats">'+info+'</div>'+
  '<header><b>Rencana Hari Ini</b><button data-go="rencana">Lihat Semua ›</button></header><div class="box" id="refplan">'+list+'</div>'+
  '<header><b>Kenangan Terbaru</b><button data-go="kenangan">Lihat Semua ›</button></header><button class="mem" data-go="kenangan">'+(src?'<img src="'+esc(src)+'" alt="">':'<i>'+A('box')+'</i>')+'<span><b>'+esc(p?p.cap||'Foto kenangan':'Belum ada kenangan')+'</b><small>'+esc(p?p.date:'Tambahkan foto pertama')+'</small></span></button>'+
- '<button class="fin" data-go="fin">👛 <b>Asisten Keuangan</b><span>›</span></button>'+
+ '<button class="fin" data-go="fin">👛 <b>Asisten Keuangan</b><span>›</span>'+A('pop')+'</button>'+
  '<header><b>Pintasan</b><button data-go="more">Semua Fitur ›</button></header><div class="quick">'+quick+'</div>'+
  (act?'<header><b>Aktivitas Terbaru</b><button data-go="more">Lihat Semua ›</button></header><div class="box act">'+act+'</div>':'');
  r.onclick=function(e){var q=e.target.closest('[data-q]');if(q){e.stopPropagation();tiles[q.dataset.q].click();return}
@@ -1786,5 +1786,20 @@ var w;new MutationObserver(function(){clearTimeout(w);w=setTimeout(draw,60)}).ob
 #splash .sp-head em,#splash .sp-head .rose,#splash .sp-title span{color:var(--p)!important;font-weight:800!important;background:none!important;-webkit-text-fill-color:currentColor!important}
 #splash .sp-eye,#splash .sp-msg,#splash .sp-tag,#splash .sp-by{color:var(--mut)!important;letter-spacing:.02em!important;text-transform:none!important}
 #splash .sp-halo{box-shadow:none!important}
+</style>
+<style id="pop3d">
+#ref .two{margin-top:40px}
+#ref .two button{position:relative;overflow:visible;display:flex;flex-direction:column;justify-content:center;padding:14px 12px;min-height:84px}
+#ref .two b,#ref .two small{margin:0!important}#ref .two b{padding-right:8px}
+#ref .two img{position:absolute;float:none;right:-4px;top:-42px;width:68px!important;height:66px!important}
+#ref .fin{position:relative;margin-top:44px;min-height:70px}
+#ref .fin img{position:absolute;right:34px;bottom:8px;width:94px;height:96px;object-fit:contain}
+#ref .mem{position:relative;margin-top:34px}
+#ref .mem i{position:relative;overflow:visible;aspect-ratio:auto;height:88px}
+#ref .mem i img{position:absolute;left:0;right:0;margin:auto;bottom:4px;width:118px!important;height:112px!important}
+#ref .two img,#ref .fin img,#ref .mem i img{pointer-events:none;filter:drop-shadow(0 10px 8px rgba(80,50,140,.32));animation:float3d 4.5s ease-in-out infinite}
+#ref .fin img{animation-delay:-1.5s}#ref .mem i img{animation-delay:-3s}
+@keyframes float3d{50%{transform:translateY(-6px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){#ref img{animation:none!important}}
 </style>
 </body></html>
