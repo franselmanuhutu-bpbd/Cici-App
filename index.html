@@ -1646,5 +1646,31 @@ body .app .gms .gm{min-height:88px;border-radius:16px;background:var(--pl);borde
 body .app .gms .gm .ic{background:none;height:34px}
 body nav#nav{align-items:center}
 body nav#nav button{height:56px;min-height:0;align-self:center;justify-content:center;border-radius:18px}
+/* Lilac Glass */
+body{--glass:color-mix(in srgb,var(--card) 82%,transparent);--edge:color-mix(in srgb,var(--p) 16%,transparent);--lift:0 14px 34px -24px color-mix(in srgb,var(--p) 70%,var(--ink))}
+body{background:linear-gradient(180deg,var(--pl),var(--bg) 340px) fixed,var(--bg)}
+body .app .card2x,body .sheet .card2x{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--lift);border-radius:24px}
+body .app h3,body .sheet h3{letter-spacing:-.015em;line-height:1.3}
+body .top h1{font-size:clamp(21px,6.2vw,27px)}
+body .app input,body .app select,body .app textarea,body .sheet input,body .sheet select,body .sheet textarea{border-radius:16px;border:1px solid var(--edge);min-height:46px;font-size:16px;max-width:100%}
+body .sheet{border-radius:30px 30px 0 0}
+body .app img{max-width:100%}
+section:has(>.hero)>.card2x:has(.stage){order:1;padding:10px 10px 12px;text-align:center;background:linear-gradient(170deg,var(--glass),var(--pl))}
+body section:has(>.hero) .stage.sm{height:176px;background:transparent!important}
+section:has(>.hero)>.hero{order:2}
+section:has(>.hero)>.card2x.mid{order:3}
+section:has(>.hero)>.hero+.duo{order:4}
+section:has(>.hero)>.duo+.duo{order:5}
+section:has(>.hero)>*{order:6}
+body .hero{padding:16px}
+body .hero .h1 strong{font-size:40px;line-height:1.1}
+body .hero .ring{width:64px;height:64px}
+section:has(>.hero)>.duo+.duo>.card2x{background:var(--pl);box-shadow:none}
+body .log{border-radius:0;background:none;border:0;border-top:1px solid var(--edge);box-shadow:none}
+body nav#nav{left:8px;right:72px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;margin:0;padding:5px;border-radius:26px;background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--edge);box-shadow:var(--lift)}
+body nav#nav button{flex:1;min-width:0;padding:0;font-size:10px}
+body #vfab{position:fixed!important;left:auto!important;top:auto!important;right:10px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important}
+@media(min-width:600px){body nav#nav{left:calc(50% - 260px);right:auto;width:460px}body #vfab{right:calc(50% - 274px)!important}}
+section:has(>.hero)>.card2x:has(.stage)>small{display:block;line-height:1.5}
 </style>
 </body></html>
