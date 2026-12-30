@@ -1802,4 +1802,5 @@ var w;new MutationObserver(function(){clearTimeout(w);w=setTimeout(draw,60)}).ob
 @keyframes float3d{50%{transform:translateY(-6px) rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){#ref img{animation:none!important}}
 </style>
+<script id="live-greet">(function(){function f(){var d=new Date(),h=d.getHours(),g=h<4?'malam':h<11?'pagi':h<15?'siang':h<18?'sore':'malam',t=document.querySelector('header.top h1'),n=document.querySelector('header.top small');if(!t||t.textContent.indexOf('Selamat ')!==0)return;var x=t.textContent.replace(/^Selamat \S+?(?=,)/,'Selamat '+g),y=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});if(t.textContent!==x)t.textContent=x;if(n&&n.textContent!==y)n.textContent=y}setInterval(f,30000);document.addEventListener('visibilitychange',f);window.addEventListener('focus',f);new MutationObserver(f).observe(document.querySelector('.app'),{childList:true,subtree:true});f()})();</script>
 </body></html>
